@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Dynamic sitemap from API (featured listings + core pages): https://YOUR_API_HOST/api/seo/sitemap.xml
+Sitemap: https://kurelly.com/sitemap.xml

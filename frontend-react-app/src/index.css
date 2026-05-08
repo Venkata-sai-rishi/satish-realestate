@@ -1,0 +1,88 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #fdf8f3;
+    color: #1c1917;
+    line-height: 1.5;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d6cec5; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Leaflet z-index fix */
+  .leaflet-pane { z-index: 400; }
+  .leaflet-top, .leaflet-bottom { z-index: 400; }
+}
+
+@layer components {
+  /* Design system — shared layout, type, surfaces, controls */
+  .ds-page {
+    @apply p-7 pb-0 max-w-7xl mx-auto w-full;
+  }
+  .ds-page-narrow {
+    @apply p-7 pb-0 max-w-5xl mx-auto w-full;
+  }
+  .ds-eyebrow {
+    @apply text-[11px] font-bold tracking-[2px] uppercase text-tc mb-1;
+  }
+  .ds-h1 {
+    @apply font-serif text-4xl text-stone leading-tight;
+  }
+  .ds-h2 {
+    @apply font-serif text-xl text-stone;
+  }
+  .ds-card {
+    @apply bg-white rounded-md border border-border shadow-xs;
+  }
+  .ds-card-pad {
+    @apply p-5 md:p-6;
+  }
+  .ds-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-tc text-white font-bold rounded-md border-none cursor-pointer hover:bg-tc-2 transition-colors shadow-[0_2px_8px_rgba(181,69,27,.25)] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .ds-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-stone font-bold rounded-md border border-border cursor-pointer hover:border-tc hover:text-tc transition-colors disabled:opacity-60;
+  }
+  .ds-input {
+    @apply h-11 bg-sand border-[1.5px] border-border rounded-[8px] px-3 text-[14px] font-sans text-stone outline-none transition-all focus:border-tc focus:bg-white focus:shadow-[0_0_0_3px_rgba(181,69,27,.07)] w-full;
+  }
+  .ds-label {
+    @apply block text-[10px] font-bold tracking-[1.5px] uppercase text-warm-2 mb-1;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
