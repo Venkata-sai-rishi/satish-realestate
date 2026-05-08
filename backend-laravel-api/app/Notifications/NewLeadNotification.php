@@ -1,10 +1,10 @@
 <?php
+
 namespace App\Notifications;
 
-use App\Models\ContactLead;
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Notification;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
 
 class NewLeadNotification extends Notification
 {
@@ -24,11 +24,11 @@ class NewLeadNotification extends Notification
     {
         $subject = match ($this->type) {
             'valuation' => '🏡 New Home Valuation Request',
-            default     => '📩 New Lead: ' . ($this->lead->first_name ?? 'Unknown') . ' ' . ($this->lead->last_name ?? ''),
+            default => '📩 New Lead: '.($this->lead->first_name ?? 'Unknown').' '.($this->lead->last_name ?? ''),
         };
 
-        $lead     = $this->lead;
-        $adminUrl = config('app.url') . '/admin/leads';
+        $lead = $this->lead;
+        $adminUrl = config('app.url').'/admin/leads';
 
         return (new MailMessage)
             ->subject($subject)
@@ -36,9 +36,9 @@ class NewLeadNotification extends Notification
             ->line("You have a new {$this->type} request from your website.")
             ->line("**Name:** {$lead->first_name} {$lead->last_name}")
             ->line("**Email:** {$lead->email}")
-            ->when($lead->phone, fn($mail) => $mail->line("**Phone:** {$lead->phone}"))
-            ->when($lead->message ?? null, fn($mail) => $mail->line("**Message:** {$lead->message}"))
-            ->when($lead->property_address ?? null, fn($mail) => $mail->line("**Property:** {$lead->property_address}"))
+            ->when($lead->phone, fn ($mail) => $mail->line("**Phone:** {$lead->phone}"))
+            ->when($lead->message ?? null, fn ($mail) => $mail->line("**Message:** {$lead->message}"))
+            ->when($lead->property_address ?? null, fn ($mail) => $mail->line("**Property:** {$lead->property_address}"))
             ->action('View in Admin Dashboard', $adminUrl)
             ->line('Reply promptly to maximize your conversion rate!')
             ->salutation('— Satish Kurelly Real Estate Platform');
