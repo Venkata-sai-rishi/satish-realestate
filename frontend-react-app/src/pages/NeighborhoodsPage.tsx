@@ -6,7 +6,7 @@ import { contentService } from '@/services/contentService';
 import { useScrollTop } from '@/hooks';
 import { formatPriceFull } from '@/utils';
 import type { Neighborhood } from '@/types';
-import { TrendingUp, MapPin, Loader2 } from 'lucide-react';
+import { MapPin, Loader2 } from 'lucide-react';
 import clsx from 'clsx';
 
 export default function NeighborhoodsPage() {
